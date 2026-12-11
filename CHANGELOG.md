@@ -6,6 +6,45 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 
 
+## [3.0.0-alpha.5](https://github.com/rokucommunity/roku-test-automation/compare/3.0.0-alpha.4...v3.0.0-alpha.5) - 2026-12-11
+### Changed
+ - Security enhancements ([#193](https://github.com/rokucommunity/roku-test-automation/pull/193), [#195](https://github.com/rokucommunity/roku-test-automation/pull/195), [#196](https://github.com/rokucommunity/roku-test-automation/pull/196), [#198](https://github.com/rokucommunity/roku-test-automation/pull/198), [#203](https://github.com/rokucommunity/roku-test-automation/pull/203), [#204](https://github.com/rokucommunity/roku-test-automation/pull/204), [#206](https://github.com/rokucommunity/roku-test-automation/pull/206), [#207](https://github.com/rokucommunity/roku-test-automation/pull/207))
+ - Reduce log level for log when depth is greater than max depth ([#201](https://github.com/rokucommunity/roku-test-automation/pull/201))
+ - upgrade to [roku-deploy@4.0.0-alpha.10](https://github.com/rokucommunity/roku-deploy/blob/v4.0.0-alpha.10/CHANGELOG.md#400-alpha10---2026-10-20). Notable changes since 4.0.0-alpha.8:
+     - Add RceManagementApiError with the server's error code and message ([#454](https://github.com/rokucommunity/roku-deploy/pull/454))
+     - Add createSocket and getDestPath to the RokuDeploy class ([#436](https://github.com/rokucommunity/roku-deploy/pull/436))
+     - Accept --esn, --instanceUrl and --rceToken on every device command ([#449](https://github.com/rokucommunity/roku-deploy/pull/449))
+     - Reject unknown CLI commands and options ([#447](https://github.com/rokucommunity/roku-deploy/pull/447))
+     - Security enhancements ([#431](https://github.com/rokucommunity/roku-deploy/pull/431), [#440](https://github.com/rokucommunity/roku-deploy/pull/440), [#446](https://github.com/rokucommunity/roku-deploy/pull/446))
+     - Give device methods named result types instead of raw HttpResponse ([#417](https://github.com/rokucommunity/roku-deploy/pull/417))
+     - Map CLI --host and sideload --dir onto the library's options ([#434](https://github.com/rokucommunity/roku-deploy/pull/434))
+     - Fix per-device settings being silently ignored in the devices registry ([#414](https://github.com/rokucommunity/roku-deploy/pull/414))
+     - Absorb the abort error when terminating a rejected ECP websocket ([#428](https://github.com/rokucommunity/roku-deploy/pull/428))
+ - upgrade to [@rokucommunity/bslint@0.8.49](https://github.com/rokucommunity/bslint/blob/v0.8.49/CHANGELOG.md#0849---2026-12-11). Notable changes since 0.8.46:
+     - Security enhancements ([#206](https://github.com/rokucommunity/bslint/pull/206), [#218](https://github.com/rokucommunity/bslint/pull/218), [#221](https://github.com/rokucommunity/bslint/pull/221), [#223](https://github.com/rokucommunity/bslint/pull/223), [#234](https://github.com/rokucommunity/bslint/pull/234), [#242](https://github.com/rokucommunity/bslint/pull/242), [#247](https://github.com/rokucommunity/bslint/pull/247), [#255](https://github.com/rokucommunity/bslint/pull/255))
+     - docs: fix typos in README ([#251](https://github.com/rokucommunity/bslint/pull/251))
+     - Fix uninitialised var false positive for shorthand calls in nested namespaces ([#245](https://github.com/rokucommunity/bslint/pull/245))
+     - Fix unused-variable false positive for loop-carried reads in nested loops ([#225](https://github.com/rokucommunity/bslint/pull/225))
+ - upgrade to [brighterscript@0.73.9](https://github.com/rokucommunity/brighterscript/blob/v0.73.9/CHANGELOG.md#0739---2026-12-11). Notable changes since 0.73.3:
+     - Security enhancements ([#1804](https://github.com/rokucommunity/brighterscript/pull/1804), [#1805](https://github.com/rokucommunity/brighterscript/pull/1805), [#1854](https://github.com/rokucommunity/brighterscript/pull/1854), [#1873](https://github.com/rokucommunity/brighterscript/pull/1873), [#1875](https://github.com/rokucommunity/brighterscript/pull/1875), [#1882](https://github.com/rokucommunity/brighterscript/pull/1882), [#1951](https://github.com/rokucommunity/brighterscript/pull/1951), [#1955](https://github.com/rokucommunity/brighterscript/pull/1955), [#1974](https://github.com/rokucommunity/brighterscript/pull/1974), [#2014](https://github.com/rokucommunity/brighterscript/pull/2014))
+     - Give `AND` higher precedence than OR in the parser ([#1999](https://github.com/rokucommunity/brighterscript/pull/1999))
+     - docs: Added a docs website ([#1991](https://github.com/rokucommunity/brighterscript/pull/1991), [#2001](https://github.com/rokucommunity/brighterscript/pull/2001))
+     - Short-circuit indexed and xml attribute gets in `??` and ternary ([#1984](https://github.com/rokucommunity/brighterscript/pull/1984))
+     - Scrape roku docs from the dev-doc gitlab repo ([#1981](https://github.com/rokucommunity/brighterscript/pull/1981))
+     - Respect `--project` path when running `bsc --init` (#1941) ([#1957](https://github.com/rokucommunity/brighterscript/pull/1957))
+     - Prevent self-named namespaced const from resolving to itself in hover and definition (#1940) ([#1949](https://github.com/rokucommunity/brighterscript/pull/1949))
+     - Honor `.git/info/exclude` when filtering LSP paths ([#1943](https://github.com/rokucommunity/brighterscript/pull/1943))
+     - Fix "Maximum call stack size exceeded" when transpiling very large classes and blocks ([#1937](https://github.com/rokucommunity/brighterscript/pull/1937))
+     - Add component-scope coverage for recursive const resolution ([#1904](https://github.com/rokucommunity/brighterscript/pull/1904))
+     - Add `bsc --init` to create a new bsconfig.json ([#1892](https://github.com/rokucommunity/brighterscript/pull/1892))
+     - Allow a namespaced const to reference an outer symbol with the same name ([#1905](https://github.com/rokucommunity/brighterscript/pull/1905))
+     - Add `...` (DotDotDot) token to the lexer ([#1896](https://github.com/rokucommunity/brighterscript/pull/1896))
+     - Fix crash stripping sourceMappingURL comment from non-transpiled files ([#1821](https://github.com/rokucommunity/brighterscript/pull/1821))
+     - Tolerate older BrsTranspileState in continue back-transpile ([#1812](https://github.com/rokucommunity/brighterscript/pull/1812))
+     - Locate the super() call when injecting field initializers ([#1803](https://github.com/rokucommunity/brighterscript/pull/1803))
+
+
+
 ## [3.0.0-alpha.4](https://github.com/rokucommunity/roku-test-automation/compare/3.0.0-alpha.3...v3.0.0-alpha.4) - 2026-09-18
 ### Changed
  - Security enhancements ([#190](https://github.com/rokucommunity/roku-test-automation/pull/190))
