@@ -9,7 +9,7 @@ import * as assert from 'assert';
 import { utils } from './utils';
 import type * as ODC from './types/OnDeviceComponent';
 import { ecp, odc, device } from '.';
-import { setupTestEnvironment, ensureDeviceIsReady, ensureDeviceIsStillResponsive } from './test/testHelpers.spec';
+import { setupTestEnvironment, ensureDeviceIsReady, ensureDeviceIsStillResponsive, deployTestChannel } from './test/testHelpers.spec';
 
 // Used to unwrap promise return types to get the true value
 type Unwrap<T> = T extends Promise<infer U> ? U : T extends (...args: any) => Promise<infer U> ? U : T extends (...args: any) => infer U ? U : T;
@@ -21,7 +21,7 @@ describe('OnDeviceComponent', function () {
 		//make sure the device is actually reachable and responsive, and back at the home screen, before
 		//we deploy. Otherwise a device that's still booting fails the whole suite in `before`.
 		await ensureDeviceIsReady();
-		await device.deploy({
+		await deployTestChannel(device, {
 			rootDir: 'testProject',
 			preventMultipleDeployments: true
 		});

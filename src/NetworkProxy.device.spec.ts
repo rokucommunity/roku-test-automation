@@ -7,7 +7,7 @@ import * as express from 'express';
 
 import { utils } from './utils';
 import { ecp, odc, device, proxy } from '.';
-import { setupTestEnvironment, ensureDeviceIsReady, ensureDeviceIsStillResponsive } from './test/testHelpers.spec';
+import { setupTestEnvironment, ensureDeviceIsReady, ensureDeviceIsStillResponsive, deployTestChannel } from './test/testHelpers.spec';
 
 describe('NetworkProxy', function () {
 	let testServer: http.Server;
@@ -21,7 +21,7 @@ describe('NetworkProxy', function () {
 		//make sure the device is actually reachable and responsive, and back at the home screen, before
 		//we deploy. Otherwise a device that's still booting fails the whole suite in `before`.
 		await ensureDeviceIsReady();
-		await device.deploy({
+		await deployTestChannel(device, {
 			rootDir: 'testProject',
 			preventMultipleDeployments: true
 		});
