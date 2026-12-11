@@ -1,5 +1,5 @@
 import * as fsExtra from 'fs-extra';
-import type { EcpResponse } from '../RokuDevice';
+import type { DeployOptions, EcpResponse } from '../RokuDevice';
 import { parseEcpResponse } from '../EcpXml';
 import * as path from 'path';
 import * as dotenv from 'dotenv';
@@ -86,6 +86,97 @@ export async function pressHomeButton(): Promise<void> {
 export async function ensureDeviceIsReady(): Promise<void> {
 	await getHealthCheckDevice().waitForDeviceOnline(90_000, 2000, 0);
 	await pressHomeButton();
+
+	//Home alone doesn't always clear system flows (e.g. a CI device left on `ui-location="peripheral_setup"` after a
+	//firmware update). Try backing out of them, and log loudly if the device still isn't on the plain home screen.
+	const activeApp = await getActiveAppSafe();
+	if (activeApp?.type === 'home' && activeApp.uiLocation && activeApp.uiLocation !== 'home') {
+		const healthDevice = getHealthCheckDevice();
+		for (let i = 0; i < 3; i++) {
+			await healthDevice.sendKeyPress('Back');
+			await utils.sleep(300);
+		}
+		await pressHomeButton();
+		console.log(`[device-health] device was on ui-location "${activeApp.uiLocation}" after pressing Home; tried backing out. ${await describeDeviceState()}`);
+	}
+}
+
+/**
+ * Deploy the test project and confirm the device actually installed and is running it.
+ *
+ * roku-deploy treats any HTTP 200 from plugin_install as success unless the body is a compile error, so a device that
+ * accepts the upload but never installs it still "succeeds" here. Every ODC test then burns its full timeout waiting
+ * on port 50000, and a run that should fail in seconds takes ~25 minutes with 100+ identical timeouts. Verifying up
+ * front turns that into one clear failure per suite, with the device state in the message. Redeploys once first.
+ */
+export async function deployTestChannel(device: RokuDevice, options: DeployOptions, attempts = 2): Promise<void> {
+	let lastMessage: string | undefined;
+	for (let attempt = 1; attempt <= attempts; attempt++) {
+		const result = await device.deploy(options);
+		lastMessage = result?.message;
+		if (await waitForDevChannelToBeActive(20_000)) {
+			return;
+		}
+		console.log(`[device-health] deploy attempt ${attempt}/${attempts} reported "${lastMessage}" but the dev channel is not running. ${await describeDeviceState()}`);
+		await pressHomeButton();
+	}
+	throw new Error(`The dev channel was not running after ${attempts} deploy attempt(s) (last sideload result: "${lastMessage}"). The device may need a manual reboot. ${await describeDeviceState()}`);
+}
+
+/**
+ * Poll until the dev channel is the active app. A sideload normally launches it on its own; if it's installed but not
+ * running halfway through the wait, launch it explicitly.
+ */
+async function waitForDevChannelToBeActive(timeoutMs: number): Promise<boolean> {
+	const healthDevice = getHealthCheckDevice();
+	const startTime = Date.now();
+	let launched = false;
+	while (Date.now() - startTime < timeoutMs) {
+		if ((await getActiveAppSafe())?.id === 'dev') {
+			return true;
+		}
+		if (!launched && Date.now() - startTime > timeoutMs / 2 && await isDevChannelInstalled()) {
+			launched = true;
+			try {
+				await healthDevice.sendEcpPost('launch/dev', { RTA_LAUNCH: 1 });
+			} catch { }
+		}
+		await utils.sleep(500);
+	}
+	return false;
+}
+
+async function getActiveAppSafe(): Promise<{ id?: string; type?: string; title?: string; uiLocation?: string } | undefined> {
+	try {
+		const response = await getHealthCheckDevice().sendEcpGet('query/active-app', undefined, { retryCount: 1 });
+		const app = response.body?.children?.find((x: any) => x.name === 'app');
+		if (!app) {
+			return undefined;
+		}
+		return { id: app.attributes?.id, type: app.attributes?.type, title: app.value, uiLocation: app.attributes?.['ui-location'] };
+	} catch {
+		return undefined;
+	}
+}
+
+async function isDevChannelInstalled(): Promise<boolean | undefined> {
+	try {
+		const response = await getHealthCheckDevice().sendEcpGet('query/apps', undefined, { retryCount: 1 });
+		return !!response.body?.children?.some((x: any) => x.attributes?.id === 'dev');
+	} catch {
+		return undefined;
+	}
+}
+
+/**
+ * A one-line summary of what the device is doing, for error messages, so a CI failure log says why without someone
+ * having to go poke at the device.
+ */
+async function describeDeviceState(): Promise<string> {
+	const [activeApp, devInstalled] = await Promise.all([getActiveAppSafe(), isDevChannelInstalled()]);
+	const appText = activeApp ? `${activeApp.title ?? '?'} (id=${activeApp.id ?? '?'}${activeApp.uiLocation ? `, ui-location=${activeApp.uiLocation}` : ''})` : 'unknown';
+	const installedText = devInstalled === undefined ? 'unknown' : String(devInstalled);
+	return `Device state: active app=${appText}, dev channel installed=${installedText}.`;
 }
 
 /**
