@@ -6,6 +6,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 
 
+## [3.0.0-alpha.5](https://github.com/rokucommunity/roku-test-automation/compare/3.0.0-alpha.4...v3.0.0-alpha.5) - 2026-12-11
+### Changed
+ - Security enhancements ([#193](https://github.com/rokucommunity/roku-test-automation/pull/193), [#195](https://github.com/rokucommunity/roku-test-automation/pull/195), [#196](https://github.com/rokucommunity/roku-test-automation/pull/196), [#198](https://github.com/rokucommunity/roku-test-automation/pull/198), [#203](https://github.com/rokucommunity/roku-test-automation/pull/203), [#204](https://github.com/rokucommunity/roku-test-automation/pull/204), [#206](https://github.com/rokucommunity/roku-test-automation/pull/206), [#207](https://github.com/rokucommunity/roku-test-automation/pull/207))
+ - Reduce log level for log when depth is greater than max depth ([#201](https://github.com/rokucommunity/roku-test-automation/pull/201))
+ - upgrade to [roku-deploy@4.0.0-alpha.10](https://github.com/rokucommunity/roku-deploy/blob/v4.0.0-alpha.10/CHANGELOG.md#400-alpha10---2026-10-20). Notable changes since 4.0.0-alpha.8:
+     - Security enhancements ([#431](https://github.com/rokucommunity/roku-deploy/pull/431), [#440](https://github.com/rokucommunity/roku-deploy/pull/440), [#446](https://github.com/rokucommunity/roku-deploy/pull/446))
+     - Add RceManagementApiError with the server's error code and message ([#454](https://github.com/rokucommunity/roku-deploy/pull/454))
+ - upgrade to [@rokucommunity/bslint@0.8.49](https://github.com/rokucommunity/bslint/blob/v0.8.49/CHANGELOG.md#0849---2026-12-11). Notable changes since 0.8.46:
+     - Security enhancements ([#206](https://github.com/rokucommunity/bslint/pull/206), [#218](https://github.com/rokucommunity/bslint/pull/218), [#221](https://github.com/rokucommunity/bslint/pull/221), [#223](https://github.com/rokucommunity/bslint/pull/223), [#234](https://github.com/rokucommunity/bslint/pull/234), [#242](https://github.com/rokucommunity/bslint/pull/242), [#247](https://github.com/rokucommunity/bslint/pull/247), [#255](https://github.com/rokucommunity/bslint/pull/255))
+ - upgrade to [brighterscript@0.73.9](https://github.com/rokucommunity/brighterscript/blob/v0.73.9/CHANGELOG.md#0739---2026-12-11). Notable changes since 0.73.3:
+     - Security enhancements ([#1804](https://github.com/rokucommunity/brighterscript/pull/1804), [#1805](https://github.com/rokucommunity/brighterscript/pull/1805), [#1854](https://github.com/rokucommunity/brighterscript/pull/1854), [#1873](https://github.com/rokucommunity/brighterscript/pull/1873), [#1875](https://github.com/rokucommunity/brighterscript/pull/1875), [#1882](https://github.com/rokucommunity/brighterscript/pull/1882), [#1951](https://github.com/rokucommunity/brighterscript/pull/1951), [#1955](https://github.com/rokucommunity/brighterscript/pull/1955), [#1974](https://github.com/rokucommunity/brighterscript/pull/1974), [#2014](https://github.com/rokucommunity/brighterscript/pull/2014))
+
+
+
 ## [3.0.0-alpha.4](https://github.com/rokucommunity/roku-test-automation/compare/3.0.0-alpha.3...v3.0.0-alpha.4) - 2026-09-18
 ### Changed
  - Security enhancements ([#190](https://github.com/rokucommunity/roku-test-automation/pull/190))
