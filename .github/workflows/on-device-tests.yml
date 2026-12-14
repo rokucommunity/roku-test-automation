@@ -8,6 +8,8 @@ on:
 jobs:
   on-device-tests:
     runs-on: [self-hosted, roku-latest, enabled]
+    # a healthy run takes ~2 minutes; cap it so a wedged device can't hold a runner for half an hour
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@master
       - uses: actions/setup-node@master
