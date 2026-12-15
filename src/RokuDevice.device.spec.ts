@@ -80,17 +80,17 @@ describe('RokuDevice', function () {
 			//some devices reject screenshots with "Screenshot not ok" for a short window right after the channel launches,
 			//so wait until the device will actually take one before the tests run
 			const deadline = Date.now() + 20_000;
-			while (true) {
+			let lastError: unknown;
+			while (Date.now() < deadline) {
 				try {
 					await device.getScreenshot();
 					return;
 				} catch (e) {
-					if (Date.now() > deadline) {
-						throw e;
-					}
+					lastError = e;
 					await new Promise(resolve => setTimeout(resolve, 1000));
 				}
 			}
+			throw lastError;
 		});
 
 		it('should output a file if a path was provided', async () => {
