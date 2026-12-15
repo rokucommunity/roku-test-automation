@@ -7,7 +7,7 @@ const expect = chai.expect;
 import * as querystring from 'querystring';
 import { rokuDeploy } from 'roku-deploy';
 import { ecp, device } from './';
-import { setupTestEnvironment, ensureDeviceIsReady, ensureDeviceIsStillResponsive } from './test/testHelpers.spec';
+import { setupTestEnvironment, ensureDeviceIsReady, ensureDeviceIsStillResponsive, deployTestChannel } from './test/testHelpers.spec';
 
 describe('RokuDevice', function () {
 	before(async function () {
@@ -17,7 +17,8 @@ describe('RokuDevice', function () {
 		//make sure the device is actually reachable and responsive, and back at the home screen, before
 		//we launch anything. Otherwise a device that's still booting fails the whole suite in `before`.
 		await ensureDeviceIsReady();
-		await ecp.sendLaunchChannel();
+		//deploy rather than just launch so this suite doesn't depend on an earlier suite having installed the channel
+		await deployTestChannel(device, { rootDir: 'testProject' });
 	});
 
 	beforeEach(async function () {
