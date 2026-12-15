@@ -714,6 +714,8 @@ export class OnDeviceComponent {
 						resolve(socket);
 					}, (e) => {
 						this.debugLog('Could not set settings', e);
+						//without this the connect promise never settles and every later request hangs until its own timeout
+						reject(e);
 					});
 				});
 
